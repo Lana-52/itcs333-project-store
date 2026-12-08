@@ -4,7 +4,7 @@
 | Student ID | Name | Module(s) owned |
 |---|---|---|
 | 202403097 | Lana Ebrahim | m1_auth |
-| 20XXXXXX |  | m2_catalog |
+| 202307594 | Aya Mohanad | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 202403097 | Lana Ebrahim | m4_orders |
 | 202403097 | Lana Ebrahim | m5_admin |
@@ -16,4 +16,4 @@
 | 6 |  |  |
 | 10 |  |  |
 | 13 | Lana Ebrahim | Implemented M1 Authentication, M4 Orders, and M5 Admin.Worked continuously for 4 days, tested all three modules successfully and pushed the changes to GitHub |
-
+| 13 | Aya Mohanad | Implemented M2 Catalog module (modules/m2_catalog/handler.php) for products listing, filtering, product details, and categories. | 
