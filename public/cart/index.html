@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart - Campus Marketplace</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f6f8;
+    }
+
+    header {
+      padding: 16px 24px;
+      background: white;
+      border-bottom: 2px solid #1a4f8a;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #1a4f8a;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .error-banner {
+      background: #fdecea;
+      color: #b71c1c;
+      border: 1px solid #f5c6c0;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background: #1a4f8a;
+      color: white;
+    }
+
+    input {
+      width: 80px;
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      background: #1a4f8a;
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 3px;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .remove {
+      background: #b71c1c;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #1a4f8a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Campus Marketplace</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <h2>Shopping Cart</h2>
+
+    <div id="error-banner"
+         class="error-banner"
+         role="alert"></div>
+
+    <section class="card">
+      <h3>Add Product</h3>
+
+      <form id="add-form">
+        <label for="product-id">Product ID:</label>
+        <input type="number" id="product-id"
+               min="1" required>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity"
+               min="1" value="1" required>
+
+        <button type="submit">Add to Cart</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>My Cart</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="cart-items"></tbody>
+      </table>
+
+      <p id="empty-message" hidden>
+        Your cart is empty.
+      </p>
+
+      <div class="total">
+        Total: $<span id="cart-total">0.00</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../app.js"></script>
+  <script src="cart.js"></script>
+
+</body>
+</html>
