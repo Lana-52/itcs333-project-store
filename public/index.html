@@ -1,31 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Marketplace</title>
+
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    header {
+      background: #173f70;
+      color: white;
+      padding: 20px 5%;
+    }
+
+    header h1 { margin: 0 0 15px; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      background: #1a4f8a;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    header button { background: #fff; color: #173f70; }
+    button:hover { opacity: .85; }
+
+    nav .active { background: #e5a323; color: #222; }
+
+    .welcome { margin-left: auto; }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .page {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #00000010;
+    }
+
+    .page[hidden], [hidden] { display: none !important; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card, .order-card {
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      padding: 18px;
+    }
+
+    .product-card h3 { color: #173f70; }
+
+    input, select {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    form { max-width: 450px; }
+
+    .message {
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .success { background: #e2f5e9; color: #176b35; }
+    .error { background: #fdecea; color: #b71c1c; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th { background: #edf2f8; }
+
+    td input { min-width: 65px; margin: 0; }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .order-card { margin-bottom: 12px; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .welcome { width: 100%; margin: 5px 0; }
+      .page { padding: 15px; }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
-  </header>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
-    </section>
-  </main>
-  <script src="app.js"></script>
+
+<header>
+  <h1>Campus Marketplace</h1>
+  <p>Your University Shopping Platform</p>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+
+  <div id="message" class="message" hidden></div>
+
+  <section id="page-home" class="page">
+    <h2>Available Products</h2>
+    <p>Browse our products and add your favorites to your cart.</p>
+    <div id="product-list" class="products"></div>
+  </section>
+
+  <section id="page-login" class="page" hidden>
+    <h2>Login</h2>
+    <form onsubmit="login(event)">
+      <label>Username</label>
+      <input id="login-username" required>
+
+      <label>Password</label>
+      <input id="login-password" type="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <section id="page-register" class="page" hidden>
+    <h2>Create Account</h2>
+    <form onsubmit="register(event)">
+      <label>Username</label>
+      <input id="register-username" required>
+
+      <label>Password</label>
+      <input id="register-password" type="password" required>
+
+      <label>Confirm Password</label>
+      <input id="register-confirm" type="password" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section id="page-cart" class="page" hidden>
+    <h2>Shopping Cart</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+      </table>
+    </div>
+
+    <p class="total">Total: $<span id="cart-total">0.00</span></p>
+    <button onclick="checkout()">Proceed to Checkout</button>
+  </section>
+
+  <section id="page-orders" class="page" hidden>
+    <h2>My Orders</h2>
+    <div id="orders-list"></div>
+    <div id="order-details" hidden></div>
+  </section>
+
+  <section id="page-admin" class="page" hidden>
+    <h2>Admin Dashboard</h2>
+
+    <h3>Manage Products</h3>
+
+    <form id="product-form" onsubmit="saveProduct(event)">
+      <input type="hidden" id="product-id">
+
+      <label>Category</label>
+      <select id="product-category" required></select>
+
+      <label>Product Name</label>
+      <input id="product-name" required>
+
+      <label>Price</label>
+      <input id="product-price" type="number" min="0" step="0.01" required>
+
+      <label>Stock</label>
+      <input id="product-stock" type="number" min="0" required>
+
+      <button id="save-product" type="submit">Add Product</button>
+    </form>
+
+    <h3>Products</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-products"></tbody>
+      </table>
+    </div>
+
+    <h3>Sales Report</h3>
+    <p class="total">Total Revenue: $<span id="sales-revenue">0.00</span></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>User ID</th>
+            <th>Total</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="sales-list"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Campus Marketplace - ITCS333 Project
+</footer>
+
+<script src="store.js"></script>
+
 </body>
 </html>
